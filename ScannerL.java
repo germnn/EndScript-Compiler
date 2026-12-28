@@ -1,4 +1,3 @@
-
 public class ScannerL {
     private String entrada, txtActual;   
     private int linea, columna, pos;  

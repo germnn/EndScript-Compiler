@@ -1,4 +1,3 @@
-
 public class Simbolo {
     private String nombre;
     private String tipo;

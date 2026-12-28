@@ -34,7 +34,6 @@ public class GeneradorIntermedio {
         sb.append("\n");
         sb.append(formato("", ";", "--- INICIO DE INSTRUCCIONES ---"));
         traducirEstructura(arbol);
-        sb.append(formato("", ";", "--- FIN DE INSTRUCCIONES ---"));
         sb.append("\n");
         sb.append(formato("", ".EXIT", ""));
         sb.append(formato("MAIN", "ENDP", ""));
@@ -89,19 +88,32 @@ public class GeneradorIntermedio {
             cargarEnAX(val1);
             cargarEnBX(val2);
             
-            String operadorEnsamblador = "";
-            switch (operador) {
-                case "@": operadorEnsamblador = "ADD"; break; 
-                case "#": operadorEnsamblador = "SUB"; break; 
-                case "&": operadorEnsamblador = "MUL"; break; 
-                case "|": operadorEnsamblador = "DIV"; break; 
-                default:  operadorEnsamblador = "MOV"; break;
-            }
-
-            if (operadorEnsamblador.equals("MUL") || operadorEnsamblador.equals("DIV")) {
-                sb.append(formato("", operadorEnsamblador, "BX"));
+            if (operador.equals("==")) {
+                String etqVerdadero = generarEtiqueta("VERDADERO");
+                String etqFinCmp = generarEtiqueta("FIN_CMP");
+                
+                sb.append(formato("", "CMP", "AX, BX"));
+                sb.append(formato("", "JE", etqVerdadero));
+                sb.append(formato("", "MOV", "AL, 0"));
+                sb.append(formato("", "JMP", etqFinCmp));
+                sb.append(formato(etqVerdadero + ":", "", ""));
+                sb.append(formato("", "MOV", "AL, 1"));
+                sb.append(formato(etqFinCmp + ":", "", ""));
             } else {
-                sb.append(formato("", operadorEnsamblador, "AX, BX"));
+                String operadorEnsamblador = "";
+                switch (operador) {
+                    case "@": operadorEnsamblador = "ADD"; break; 
+                    case "#": operadorEnsamblador = "SUB"; break; 
+                    case "&": operadorEnsamblador = "MUL"; break; 
+                    case "|": operadorEnsamblador = "DIV"; break; 
+                    default:  operadorEnsamblador = "MOV"; break;
+                }
+
+                if (operadorEnsamblador.equals("MUL") || operadorEnsamblador.equals("DIV")) {
+                    sb.append(formato("", operadorEnsamblador, "BX"));
+                } else {
+                    sb.append(formato("", operadorEnsamblador, "AX, BX"));
+                }
             }
             
             Simbolo simDest = tabla.getTabla().get(idDestino);

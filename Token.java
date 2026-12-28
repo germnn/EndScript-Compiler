@@ -1,4 +1,3 @@
-
 public class Token {
     public static final int INICIO = 1, FIN = 2, INT = 3, BOOLEAN = 4;
     public static final int INPUT = 5, PRINTLN = 6, WHILE = 7, DO = 8;

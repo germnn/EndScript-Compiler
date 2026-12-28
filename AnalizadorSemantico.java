@@ -1,4 +1,3 @@
-
 public class AnalizadorSemantico {
     private TablaSimbolos tabla;
     private StringBuilder arbolSemantico;

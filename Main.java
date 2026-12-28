@@ -1,4 +1,3 @@
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -11,10 +10,10 @@ public class Main extends JFrame implements ActionListener {
     private static FileReader fr = null;
     private static BufferedReader bf = null;
     private static String cadena;
-    private JTextArea areaCodigo, areaTokens, areaCI;
+    private JTextArea areaCodigo, areaTokens, areaCI, areaCO;
     private JPanel panelEstado;
     private JLabel lblMsgEstado;
-    private JButton btnScanner, btnParser, btnSemantico, btnCI, btnCopiarCI;
+    private JButton btnScanner, btnParser, btnSemantico, btnCI, btnCopiarCI, btnCO;
     private ScannerL lexer;
     
     private Main() {
@@ -37,11 +36,12 @@ public class Main extends JFrame implements ActionListener {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
+        JPanel panelPrincipal = new JPanel(new GridLayout(2, 1, 0, 10));
+        panelPrincipal.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+
+        JPanel panelSuperior = new JPanel(new BorderLayout(15, 0));
         JPanel panelCentral = new JPanel(new GridLayout(1, 2, 15, 0));
-        panelCentral.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
-        
-        JPanel panelIzq = new JPanel(new GridLayout(2, 1, 0, 10));
-        
+
         JPanel panelSupIzq = new JPanel(new BorderLayout(5, 5));
         panelSupIzq.add(new JLabel("Programa:"), BorderLayout.NORTH);
         areaCodigo = new JTextArea();
@@ -50,32 +50,8 @@ public class Main extends JFrame implements ActionListener {
         areaCodigo.setText(cadena);
         areaCodigo.setEditable(true);
         panelSupIzq.add(new JScrollPane(areaCodigo), BorderLayout.CENTER);
-        panelIzq.add(panelSupIzq);
+        panelCentral.add(panelSupIzq);
 
-        JPanel panelInfIzq = new JPanel(new BorderLayout(5, 5));
-        // Codigo Intermedio
-        JPanel panelBotonCI = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
-        
-        btnCI = new JButton("CI");
-        btnCI.setFont(new Font("Cascadia Code", Font.PLAIN, 14));
-        panelBotonCI.add(btnCI);
-        
-        btnCopiarCI = new JButton("Copiar CI");
-        btnCopiarCI.setFont(new Font("Cascadia Code", Font.PLAIN, 14));
-        panelBotonCI.add(btnCopiarCI);
-        
-        panelInfIzq.add(panelBotonCI, BorderLayout.NORTH);
-
-        areaCI = new JTextArea();
-        areaCI.setFont(new Font("Cascadia Code", Font.PLAIN, 18)); 
-        areaCI.setTabSize(4);
-        areaCI.setEditable(false);
-        panelInfIzq.add(new JScrollPane(areaCI), BorderLayout.CENTER);
-        
-        panelIzq.add(panelInfIzq);
-        panelCentral.add(panelIzq);
-        // Parte central
-        JPanel panelDer = new JPanel(new GridLayout(2, 1, 0, 10));
         JPanel panelSupDer = new JPanel(new BorderLayout(5, 5));    
         JPanel panelBotones = new JPanel(new GridLayout(1, 3, 10, 0));
         btnScanner = new JButton("Scanner");
@@ -99,14 +75,8 @@ public class Main extends JFrame implements ActionListener {
         areaTokens.setLineWrap(true);
         areaTokens.setWrapStyleWord(true);
         panelSupDer.add(new JScrollPane(areaTokens), BorderLayout.CENTER);
-        
-        panelDer.add(panelSupDer);
+        panelCentral.add(panelSupDer);
 
-        JPanel panelInfDer = new JPanel();
-        panelDer.add(panelInfDer);
-        
-        panelCentral.add(panelDer);
-        // Parte Derecha
         JPanel contenedorEstado = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 32));
         contenedorEstado.setPreferredSize(new Dimension(220, 0));
 
@@ -122,8 +92,52 @@ public class Main extends JFrame implements ActionListener {
 
         contenedorEstado.add(panelEstado);
 
-        add(panelCentral, BorderLayout.CENTER);
-        add(contenedorEstado, BorderLayout.EAST);
+        panelSuperior.add(panelCentral, BorderLayout.CENTER);
+        panelSuperior.add(contenedorEstado, BorderLayout.EAST);
+
+        JPanel panelInferior = new JPanel(new GridLayout(1, 2, 15, 0));
+
+        JPanel panelInfIzq = new JPanel(new BorderLayout(5, 5));
+        JPanel panelBotonCI = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
+        
+        btnCI = new JButton("CI");
+        btnCI.setFont(new Font("Cascadia Code", Font.PLAIN, 14));
+        panelBotonCI.add(btnCI);
+        
+        btnCopiarCI = new JButton("Copiar CI");
+        btnCopiarCI.setFont(new Font("Cascadia Code", Font.PLAIN, 14));
+        panelBotonCI.add(btnCopiarCI);
+        
+        panelInfIzq.add(panelBotonCI, BorderLayout.NORTH);
+
+        areaCI = new JTextArea();
+        areaCI.setFont(new Font("Cascadia Code", Font.PLAIN, 18)); 
+        areaCI.setTabSize(4);
+        areaCI.setEditable(false);
+        panelInfIzq.add(new JScrollPane(areaCI), BorderLayout.CENTER);
+        panelInferior.add(panelInfIzq);
+
+        JPanel panelInfDer = new JPanel(new BorderLayout(5, 5));
+        JPanel panelBotonCO = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
+
+        btnCO = new JButton("CO");
+        btnCO.setFont(fuenteBotones);
+        panelBotonCO.add(btnCO);
+
+        panelInfDer.add(panelBotonCO, BorderLayout.NORTH);
+
+        areaCO = new JTextArea();
+        areaCO.setFont(new Font("Cascadia Code", Font.PLAIN, 15));
+        areaCO.setTabSize(8);
+        areaCO.setEditable(false);
+        areaCO.setText(String.format("%-19s %-22s %s\n", "DIR", "CONTENIDO", "HEX"));
+        panelInfDer.add(new JScrollPane(areaCO), BorderLayout.CENTER);
+        panelInferior.add(panelInfDer);
+
+        panelPrincipal.add(panelSuperior);
+        panelPrincipal.add(panelInferior);
+
+        add(panelPrincipal, BorderLayout.CENTER);
         setVisible(true);
     }
     
@@ -133,6 +147,7 @@ public class Main extends JFrame implements ActionListener {
         btnSemantico.addActionListener(this);
         btnCI.addActionListener(this);
         btnCopiarCI.addActionListener(this);
+        btnCO.addActionListener(this);
     }
     
     private void botones(ActionEvent e) {
@@ -146,6 +161,8 @@ public class Main extends JFrame implements ActionListener {
             ejecutarCI();
         if(e.getSource() == btnCopiarCI)
         	copiarCI();
+        if (e.getSource() == btnCO)
+            ejecutarCO();
     }
     
     private void ejecutarScanner() {
@@ -251,6 +268,34 @@ public class Main extends JFrame implements ActionListener {
             marcarEstado(new Color(41, 128, 185), "CI Copiado", Color.WHITE);
         } else {
             marcarEstado(new Color(192, 57, 43), "No hay CI para copiar", Color.WHITE);
+        }
+    }
+
+    private void ejecutarCO() {
+        String codigo = areaCodigo.getText();
+        areaCO.setText("");
+
+        if (codigo.trim().isEmpty()) {
+            marcarEstado(Color.LIGHT_GRAY, "El código está vacío", Color.BLACK);
+            return;
+        }
+
+        try {
+            ScannerL lex = new ScannerL(codigo);
+            Parser parser = new Parser(lex);
+            Nodo arbol = parser.parseP();
+            AnalizadorSemantico semantico = new AnalizadorSemantico();
+            semantico.analizar(codigo);
+
+            GeneradorIntermedio genCI = new GeneradorIntermedio(semantico.getTabla(), arbol);
+            String codigoIntermedio = genCI.generarDirectivas();
+            
+            GeneracionObjeto genCO = new GeneracionObjeto(semantico.getTabla(), arbol);
+            areaCO.setText(genCO.generarCodigoObjeto());
+            marcarEstado(new Color(39, 174, 96), "CO Generado", Color.WHITE);
+        } catch (RuntimeException ex) {
+            marcarEstado(new Color(192, 57, 43), "Error en CO", Color.WHITE);
+            areaCO.setText("[Error] No se pudo generar el código objeto:\n" + ex.getMessage());
         }
     }
 
